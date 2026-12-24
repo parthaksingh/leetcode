@@ -1,16 +1,20 @@
 class Solution {
 public:
     int reverse(int x) {
-        long long ans = 0;
-        while(x != 0){
-            long long digit = x % 10;
-            x = x / 10;
+        return helper(x, 0);
+    }
 
-            ans = ans*10 + digit;
-        }
-        if(ans > INT_MAX || ans < INT_MIN){
+private:
+    int helper(int x, int rev){
+        if(x == 0)
+            return rev;
+
+        int digit = x%10;
+        x/=10;
+
+        if(rev > INT_MAX/10 || rev < INT_MIN/10){
             return 0;
         }
-        return ans;
+        return helper(x, rev*10+digit);
     }
 };
